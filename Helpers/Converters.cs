@@ -1,6 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Media.Imaging;
 using System;
+using System.IO;
 
 namespace ContactsApp.Helpers
 {
@@ -67,6 +69,36 @@ namespace ContactsApp.Helpers
                 }
             }
             return null;
+        }
+    }
+
+    public class PathToBitmapImageConverter : IValueConverter
+    {
+        public object? Convert(object value, Type targetType, object parameter, string language)
+        {
+            if (value is string path && !string.IsNullOrWhiteSpace(path))
+            {
+                try
+                {
+                    if (File.Exists(path))
+                    {
+                        var bitmap = new BitmapImage();
+                        bitmap.UriSource = new Uri(path);
+                        return bitmap;
+                    }
+                }
+                catch
+                {
+                    // If image fails to load, return null to show initials
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, string language)
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -27,6 +27,7 @@ namespace ContactsApp.Views
             Resources["StringToVisibilityConverter"] = new StringToVisibilityConverter();
             Resources["CountToVisibilityConverter"] = new CountToVisibilityConverter();
             Resources["StringToBoolConverter"] = new StringToBoolConverter();
+            Resources["PathToBitmapImageConverter"] = new PathToBitmapImageConverter();
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)

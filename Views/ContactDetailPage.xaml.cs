@@ -31,6 +31,7 @@ namespace ContactsApp.Views
             // Add value converters to resources
             Resources["StringToBoolConverter"] = new StringToBoolConverter();
             Resources["DateTimeToDateTimeOffsetConverter"] = new DateTimeToDateTimeOffsetConverter();
+            Resources["PathToBitmapImageConverter"] = new PathToBitmapImageConverter();
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)

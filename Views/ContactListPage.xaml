@@ -132,7 +132,8 @@
                                 Grid.Column="0"
                                 Width="48"
                                 Height="48"
-                                DisplayName="{x:Bind FullName}" />
+                                DisplayName="{x:Bind FullName}"
+                                ProfilePicture="{x:Bind PhotoPath, Converter={StaticResource PathToBitmapImageConverter}}" />
 
                             <!--  Contact Info  -->
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">

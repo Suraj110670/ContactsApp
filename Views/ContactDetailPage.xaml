@@ -58,7 +58,8 @@
                             Grid.Column="0"
                             Width="80"
                             Height="80"
-                            DisplayName="{x:Bind ViewModel.FirstName, Mode=OneWay}" />
+                            DisplayName="{x:Bind ViewModel.FirstName, Mode=OneWay}"
+                            ProfilePicture="{x:Bind ViewModel.PhotoPath, Mode=OneWay, Converter={StaticResource PathToBitmapImageConverter}}" />
 
                         <Button
                             Grid.Column="1"
