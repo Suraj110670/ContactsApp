@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ContactsApp (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ContactsApp (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

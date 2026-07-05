@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="ContactsApp.Views.Dialogs.CategoryDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:ContactsApp.Views.Dialogs"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:ContactsApp.Models"
+    Title="Manage Categories"
+    CloseButtonText="Close"
+    DefaultButton="Primary"
+    PrimaryButtonText="Done"
+    mc:Ignorable="d">
+
+    <Grid Width="500" Height="500">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Add New Category Section  -->
+        <StackPanel Grid.Row="0" Spacing="12">
+            <TextBlock
+                FontWeight="SemiBold"
+                Text="Add New Category" />
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="CategoryNameTextBox"
+                    Grid.Column="0"
+                    PlaceholderText="Category name" />
+
+                <ColorPicker
+                    x:Name="CategoryColorPicker"
+                    Grid.Column="1"
+                    Color="#FF0078D4"
+                    ColorSpectrumShape="Ring"
+                    IsAlphaEnabled="False"
+                    IsColorChannelTextInputVisible="False"
+                    IsColorSliderVisible="False"
+                    IsHexInputVisible="False" />
+
+                <Button
+                    x:Name="AddButton"
+                    Grid.Column="2"
+                    Click="AddButton_Click"
+                    Content="Add" />
+            </Grid>
+        </StackPanel>
+
+        <!--  Existing Categories List  -->
+        <ListView
+            x:Name="CategoriesListView"
+            Grid.Row="1"
+            Margin="0,16,0,0"
+            ItemsSource="{x:Bind Categories, Mode=OneWay}"
+            SelectionMode="Single">
+            <ListView.Header>
+                <TextBlock
+                    Margin="0,0,0,8"
+                    FontWeight="SemiBold"
+                    Text="Existing Categories" />
+            </ListView.Header>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Category">
+                    <Grid Padding="8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Ellipse
+                            Grid.Column="0"
+                            Width="24"
+                            Height="24"
+                            Fill="{x:Bind Color}" />
+
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Bind Name}" />
+
+                        <Button
+                            Grid.Column="2"
+                            Click="DeleteButton_Click"
+                            Content="Delete"
+                            Tag="{x:Bind Id}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!--  Status Message  -->
+        <TextBlock
+            x:Name="StatusTextBlock"
+            Grid.Row="2"
+            Margin="0,8,0,0"
+            Foreground="{ThemeResource SystemErrorTextColor}"
+            TextWrapping="Wrap" />
+    </Grid>
+</ContentDialog>
